@@ -33,7 +33,7 @@ La modélisation met en évidence deux acteurs principaux :
 
 ### Visuel et interface
 
-- **Page d'accueil / affichage** : message de bienvenue, zone de connexion (*Identifiant*, *Mot de passe*, *Valider*), mise en valeur de la citation sur visuel illustré (ex. : paysage / coucher de soleil) et carrousel cadencé toutes les 15 secondes pour les citations et 15 secondes les images en arrière plan
+- **Page d'accueil / affichage** : message de bienvenue, zone de connexion (*Identifiant*, *Mot de passe*, *Valider*), mise en valeur de la citation sur visuel illustré (ex. : paysage / coucher de soleil) et carrousel cadencé toutes les 15 secondes pour les citations et 10 secondes pour les images en arrière plan
 - **Formulaire d'ajout de citation** : champs *Auteur* et zone de saisie de la citation, avec bouton de validation (*Poster*)
 
 ---
