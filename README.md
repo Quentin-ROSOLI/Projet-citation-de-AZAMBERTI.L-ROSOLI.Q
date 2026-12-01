@@ -68,23 +68,3 @@ L'architecture des données s'articule autour :
 | **MySQL** | Stockage des citations et gestion des données[cite: 1, 2] |
 | **Git / GitHub** | Versionnement, suivi et partage du code source |
 
----
-
-## Organisation du dépôt
-
-```text
-Dictionnaire-de-Citations-Litteraires/
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── img/
-├── config/
-│   └── db.php              # Connexion à la base MySQL
-├── includes/
-│   ├── auth.php            # Gestion connexion / rôles (Visiteur / Admin)
-│   └── functions.php       # Requêtes CRUD citations
-├── docs/                   # Diagrammes UML et maquettes visuelles
-├── index.php               # Page principale et carrousel de citations
-├── ajouter.php             # Formulaire d'ajout de citation
-├── admin.php               # Interface d'administration (CRUD / suppression)
-└── README.md
