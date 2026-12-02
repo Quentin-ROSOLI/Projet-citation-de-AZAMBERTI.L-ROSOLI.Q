@@ -1,0 +1,226 @@
+<?php
+/*
+ * lang/en.php — Textes de l'interface en anglais.
+ * Mêmes clés que lang/fr.php. Les citations, elles, ne sont pas traduites.
+ */
+return [
+    // Général
+    'nom_site'              => 'Dictionary of Literary Quotes',
+    'nom_court'             => 'Quotes',
+    'bienvenue'             => 'Welcome',
+    'aller_au_contenu'      => 'Skip to content',
+    'retour_accueil'        => 'Back to the home page',
+    'titre_erreur'          => 'Something went wrong',
+    'format_date'           => 'M j, Y, g:i a',
+    'fermer'                => 'Close',
+    'erreur_reseau'         => 'Could not reach the server. Try again.',
+
+    // Barre de navigation
+    'menu_principal'        => 'Main menu',
+    'menu_ouvrir'           => 'Open the menu',
+    'menu_accueil'          => 'Home',
+    'menu_mur'              => 'Wall',
+    'menu_auteurs'          => 'Authors',
+    'menu_recherche'        => 'Search',
+    'menu_quiz'             => 'Quiz',
+    'menu_ajouter'          => 'Add a quote',
+    'menu_favoris'          => 'My favorites',
+    'menu_admin'            => 'Admin',
+    'langue'                => 'Language',
+    'theme_vers_sombre'     => 'Turn on dark mode',
+    'theme_vers_clair'      => 'Turn on light mode',
+
+    // Connexion
+    'connexion'             => 'Log in',
+    'identifiant'           => 'Username',
+    'mot_de_passe'          => 'Password',
+    'valider'               => 'Log in',
+    'pas_de_compte'         => 'No account yet?',
+    'lien_inscription'      => 'Create an account',
+    'connecte_en_tant_que'  => 'Logged in:',
+    'role_admin'            => 'administrator',
+    'role_visiteur'         => 'visitor',
+    'se_deconnecter'        => 'Log out',
+
+    // Accueil et carrousel
+    'carrousel'             => 'Quotes',
+    'carrousel_precedente'  => 'Previous quote',
+    'carrousel_suivante'    => 'Next quote',
+    'carrousel_pause'       => 'Pause',
+    'carrousel_lecture'     => 'Resume',
+    'aucune_citation'       => 'No quotes yet.',
+    'ajouter_premiere'      => 'Add the first one.',
+
+    // Boutons sur les citations
+    'copier'                => 'Copy the quote',
+    'copie_reussie'         => 'Quote copied.',
+    'copie_echec'           => 'Copy failed.',
+    'favori_ajouter'        => 'Add to favorites',
+    'favori_retirer'        => 'Remove from favorites',
+    'favori_invite'         => 'Log in to save your favorite quotes.',
+
+    // Ajout et modification
+    'titre_ajout'           => 'Add a Quote',
+    'titre_modifier'        => 'Edit a quote',
+    'auteur'                => 'Author',
+    'citation'              => 'Quote',
+    'placeholder_citation'  => 'Write a quote here!',
+    'poster'                => 'Post',
+    'enregistrer'           => 'Save changes',
+    'annuler'               => 'Cancel',
+
+    // Administration
+    'titre_admin'           => 'Manage quotes',
+    'nombre_citations'      => '{nombre} quote(s) in the dictionary.',
+    'ajoutee_le'            => 'Added on',
+    'actions'               => 'Actions',
+    'modifier'              => 'Edit',
+    'supprimer'             => 'Delete',
+    'confirmer_suppression' => 'Delete this quote permanently?',
+
+    // Recherche
+    'titre_recherche'        => 'Search quotes',
+    'recherche_introduction' => 'Type an author or a word: results appear as you type.',
+    'placeholder_recherche'  => 'Hugo, garden, heart…',
+    'recherche_resultats'    => '{nombre} result(s) for “{recherche}”.',
+    'recherche_aucun'        => 'No results for “{recherche}”. Try another word.',
+    'recherche_trop_court'   => 'Type at least 2 letters.',
+
+    // Auteurs
+    'titre_auteurs'            => 'Authors',
+    'auteurs_par_lettre'       => 'Authors by letter',
+    'nombre_citations_auteur'  => '{nombre} quote(s)',
+    'auteur_introuvable'       => 'Author not found',
+    'auteur_introuvable_texte' => 'No quotes match this name. Pick an author from the list.',
+
+    // Favoris
+    'titre_favoris'         => 'My favorites',
+    'aucun_favori'          => 'You have no favorites yet. Tap the heart under a quote to add it here.',
+    'nombre_favoris'        => '{nombre} favorite quote(s).',
+
+    // Quiz
+    'titre_quiz'            => 'Who said that?',
+    'quiz_introduction'     => 'Read the quote and pick its author.',
+    'quiz_score'            => 'Score:',
+    'quiz_bravo'            => 'Correct!',
+    'quiz_rate'             => 'Not quite: it was {auteur}.',
+    'quiz_voir_auteur'      => 'See their quotes',
+    'quiz_suivante'         => 'Next question',
+    'quiz_recommencer'      => 'Reset the score',
+    'quiz_impossible'       => 'The quiz needs quotes from at least two different authors.',
+
+    // Mur de citations
+    'titre_mur'             => 'Quote wall',
+    'mur_introduction'      => 'Every quote in the dictionary, newest first. Tap a quote to show it full screen.',
+    'mur_etat'              => '{affichees} of {total} quote(s) shown.',
+    'mur_pagination'        => 'Wall pages',
+    'mur_precedentes'       => 'Previous page',
+    'mur_plus'              => 'Show more quotes',
+    'plein_ecran_ouvrir'    => 'Show full screen',
+    'plein_ecran_fermer'    => 'Back to the wall',
+
+    // Administration : images de fond
+    'onglet_citations'      => 'Quotes',
+    'onglet_images'         => 'Background images',
+    'onglet_mot_de_passe'   => 'Password',
+    'titre_images'          => 'Background images',
+    'images_introduction'   => 'These images play behind the quotes on the home page, in random order: a new image every 10 seconds.',
+    'images_ajouter_titre'  => 'Add images',
+    'images_choisir'        => 'Choose images (up to {max} per upload)',
+    'images_envoyer'        => 'Add the images',
+    'images_liste_titre'    => 'Saved images',
+    'images_compteur'       => '{affichees} image(s) shown on the home page, {total} in total.',
+    'images_aucune_affichee' => 'No image is shown: the home page uses a plain dark background. Add an image or show one again.',
+    'images_table_absente'  => 'The database is not up to date yet: the “images_fond” table does not exist. Import sql/migration_v4.sql in phpMyAdmin (Import tab, without selecting a database), then reload this page.',
+    'images_refusees'       => '{nombre} rejection(s):',
+    'images_bilan_avant_envoi' => '{acceptees} image(s) accepted, {refusees} rejected. Rejected images will not be saved.',
+    'image_fichier_manquant' => 'File missing',
+    'image_etat_affichee'   => 'Shown',
+    'image_etat_masquee'    => 'Hidden',
+    'image_details'         => '{largeur} × {hauteur} pixels, {taille}',
+    'image_masquer'         => 'Hide',
+    'image_afficher'        => 'Show',
+    'image_avec_citation'   => 'Background image for the home page (optional)',
+    'confirmer_suppression_image' => 'Delete this image permanently? The file will be erased.',
+    'taille_mo'             => '{nombre} MB',
+    'taille_ko'             => '{nombre} KB',
+    'separateur_decimal'    => '.',
+
+    // Règles des images (rappelées au-dessus des champs d'envoi)
+    'regles_image_titre'    => 'A background image must follow these rules:',
+    'regle_formats'         => 'JPEG (.jpg, .jpeg), PNG or WebP format, checked in the file contents;',
+    'regle_poids'           => '{max} at most;',
+    'regle_dimensions'      => 'at least {min_largeur} × {min_hauteur} pixels, and at most {max_largeur} pixels wide;',
+    'regle_ratio'           => 'landscape, with proportions between {ratio_min}:1 and {ratio_max}:1 (a 16:9 screen ratio is ideal).',
+
+    // Raisons d'un refus d'image
+    'image_refusee'         => '“{fichier}” rejected: {raison}',
+    'image_conforme'        => 'Accepted: {largeur} × {hauteur} pixels, {taille}.',
+    'image_trop_lourde'     => 'it weighs {taille}; the maximum is {max}.',
+    'image_extension_refusee' => 'the “{extension}” extension is not accepted (JPEG, PNG or WebP only).',
+    'image_illisible'       => 'the file is not a readable image (damaged, or of a different type than its name says).',
+    'image_format_refuse'   => 'its contents are not JPEG, PNG or WebP.',
+    'image_extension_trompeuse' => 'its name ends in .{extension} but the file actually contains {format}. Save it again in the right format.',
+    'image_trop_petite'     => 'it is {largeur} × {hauteur} pixels; the minimum is {min_largeur} × {min_hauteur} to stay sharp full screen.',
+    'image_trop_grande'     => 'it is {largeur} pixels wide; the maximum is {max_largeur}. Resize it before uploading.',
+    'image_verticale'       => 'it is portrait or square ({largeur} × {hauteur} pixels), but a background must be landscape.',
+    'image_mauvais_ratio'   => 'its proportions ({ratio}:1) do not fit. Crop it between {ratio_min}:1 and {ratio_max}:1, ideally 16:9.',
+    'image_envoi_incomplet' => 'the upload was interrupted. Try again.',
+    'image_erreur_serveur'  => 'the server could not save the file. Try again.',
+
+    // Administration : mot de passe
+    'titre_mot_de_passe'    => 'Change the password',
+    'mot_de_passe_introduction' => 'Account: {identifiant}. To confirm it is you, first type your current password.',
+    'mot_de_passe_actuel'   => 'Current password',
+    'nouveau_mot_de_passe'  => 'New password',
+    'aide_nouveau_mot_de_passe' => 'At least 8 characters, different from the current password.',
+    'changer_mot_de_passe'  => 'Change the password',
+    'mot_de_passe_oublie_aide' => 'Forgot the password? It cannot be recovered, only replaced: run outils/changer_mot_de_passe.php from the command line on the computer that hosts the site (see the README).',
+
+    // Inscription
+    'titre_inscription'     => 'Create an account',
+    'confirmation_mot_de_passe' => 'Confirm password',
+    'aide_identifiant'      => '3 to 30 characters: letters, digits, period, hyphen or underscore.',
+    'aide_mot_de_passe'     => 'At least 8 characters.',
+    'creer_compte'          => 'Create my account',
+
+    // Messages de succès
+    'connexion_reussie'     => 'You are logged in.',
+    'inscription_reussie'   => 'Account created. You can log in now.',
+    'citation_ajoutee'      => 'Quote posted. It is now visible on the home page.',
+    'citation_modifiee'     => 'Quote updated.',
+    'citation_supprimee'    => 'Quote deleted.',
+    'favori_ajoute'         => 'Added to your favorites.',
+    'favori_retire'         => 'Removed from your favorites.',
+    'citation_et_image_ajoutees' => 'Quote posted, and image added to the home page slideshow.',
+    'images_ajoutees'       => '{nombre} image(s) added to the home page slideshow.',
+    'image_affichee'        => 'Image shown on the home page.',
+    'image_masquee'         => 'Image hidden: it no longer appears on the home page.',
+    'image_supprimee'       => 'Image deleted.',
+    'mot_de_passe_modifie'  => 'Password changed. Use the new one next time you log in.',
+
+    // Messages d'erreur
+    'connexion_echouee'         => 'Incorrect username or password.',
+    'erreur_connexion_requise'  => 'Log in to access this page.',
+    'erreur_acces_refuse'       => 'This page is for administrators only.',
+    'erreur_csrf'               => 'The form has expired. Go back, refresh the page and try again.',
+    'erreur_methode'            => 'This address only works with a form.',
+    'erreur_requete'            => 'The request is not valid.',
+    'erreur_technique'          => 'The site has a technical problem. Try again in a moment.',
+    'erreur_champs_vides'       => 'Fill in both the author and the quote.',
+    'erreur_auteur_long'        => 'The author name must be 100 characters or fewer.',
+    'erreur_texte_long'         => 'The quote must be 1000 characters or fewer.',
+    'erreur_identifiant_format' => 'The username must be 3 to 30 characters: letters without accents, digits, period, hyphen or underscore.',
+    'erreur_identifiant_pris'   => 'This username is already taken. Choose another one.',
+    'erreur_mot_de_passe_court' => 'The password must be at least 8 characters.',
+    'erreur_mot_de_passe_long'  => 'The password is too long (72 characters maximum, without accents).',
+    'erreur_confirmation'       => 'The two passwords do not match.',
+    'erreur_recherche_longue'   => 'The search must be 100 characters or fewer.',
+    'citation_introuvable'      => 'This quote does not exist or has been deleted.',
+    'image_introuvable'         => 'This image does not exist or has already been deleted.',
+    'aucune_image_choisie'      => 'Choose at least one image.',
+    'images_trop_nombreuses'    => 'Upload at most {max} images at a time.',
+    'erreur_envoi_trop_lourd'   => 'The upload is larger than the server accepts. Upload fewer or lighter images at a time.',
+    'erreur_mot_de_passe_actuel' => 'The current password is incorrect.',
+    'erreur_mot_de_passe_identique' => 'The new password must be different from the current one.',
+];
