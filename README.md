@@ -1,74 +1,89 @@
-# Dictionnaire-de-Citations-Litteraires
 
-Application web dynamique permettant de consulter et d'enrichir un dictionnaire de citations littéraires en ligne, propulsée par **PHP** et **MySQL**.
-
----
-
-## Présentation du projet
-
-Ce projet consiste à concevoir un **dictionnaire de citations littéraires interactif en ligne**. Chaque visiteur peut découvrir des citations partagées et contribuer en proposant ses citations préférées, rendues accessibles à l'ensemble des utilisateurs.
-
-L'application repose sur un backend en **PHP** connecté à une base de données relationnelle **MySQL**, avec une distinction des rôles entre **visiteurs** et **administrateur**.
-
----
-
-## Fonctionnalités principales
-
-- **Consultation des citations** : affichage interactif des citations disponibles pour tous les visiteurs
-- **Carrousel automatique** : défilement des citations toutes les **15 secondes**, accompagné d'un changement d'image
-- **Dépôt / ajout de citations** : formulaire permettant d'ajouter une citation et son auteur dans la base de données
-- **Authentification & gestion des droits** : connexion par identifiant et mot de passe pour accéder à l'espace d'administration
-- **Administration (CRUD)** : gestion complète des citations (création, lecture, mise à jour, suppression) réservée à l'administrateur
-
----
-
-## Modélisation et conception
-
-### Diagramme de cas d'utilisation (UML)
-
-La modélisation met en évidence deux acteurs principaux :
-
-- **Visiteurs** : peuvent *consulter une citation* et *déposer une citation* (selon le périmètre défini)
-- **Administrateur** : dispose des droits complets de gestion (**C.R.U.D** — *Create, Read, Update, Delete*) ainsi que de la suppression des citations
-
-### Visuel et interface
-
-- **Page d'accueil / affichage** : message de bienvenue, zone de connexion (*Identifiant*, *Mot de passe*, *Valider*), mise en valeur de la citation sur visuel illustré (ex. : paysage / coucher de soleil) et carrousel cadencé toutes les 15 secondes pour les citations et 10 secondes pour les images en arrière plan
-- **Formulaire d'ajout de citation** : champs *Auteur* et zone de saisie de la citation, avec bouton de validation (*Poster*)
-
----
-
-## Base de données (MySQL)
-
-L'architecture des données s'articule autour :
-
-- **D'une base / table `citations`** : stockage des citations littéraires et de leurs auteurs
-- **D'une gestion des comptes / droits d'accès** : distinction entre les accès visiteurs et les privilèges d'administration lors de la connexion
-
-### Cycle d'insertion d'une citation
-
-1. Connexion au serveur **MySQL**
-2. Sélection de la base de données
-3. Exécution de la requête d'insertion (`INSERT`) à partir des données du formulaire
-4. Fermeture de la connexion **MySQL**
-
----
-
-## Technologies utilisées
-
-| Technologie | Utilisation |
-| ----------- | ----------- |
-| **HTML / CSS** | Structure des pages, formulaires et mise en forme visuelle |
-| **JavaScript** | Dynamisme côté client et gestion du carrousel (toutes les 15 s) |
-| **PHP** | Traitement des formulaires, authentification et requêtes serveur |
-| **MySQL** | Stockage des citations et gestion des données |
-| **Git / GitHub** | Versionnement, suivi et partage du code source |
-
----
-
-## Bonnes pratiques et sécurité
-
-- **Requêtes préparées** : utilisation de requêtes préparées (PDO ou MySQLi) pour prévenir les injections SQL lors de l'ajout, la modification ou la suppression de citations
-- **Protection des accès** : vérification des droits d'administration côté serveur avant d'autoriser la suppression ou la gestion CRUD
-- **Échappement des sorties** : sécurisation de l'affichage des textes saisis par les utilisateurs pour éviter les failles XSS
-- **Gestion des identifiants** : stockage sécurisé des mots de passe (hachage) et exclusion des identifiants sensibles du dépôt Git
+# Dictionnaire de citations littéraires
+ 
+Application web PHP / MySQL pour consulter et enrichir un dictionnaire de citations littéraires.
+Projet scolaire sans framework ni service externe, prévu pour WAMP sous Windows.
+ 
+| Version | Adresse |
+| ------- | ------- |
+| Locale | `http://localhost/dictionnaire-citations/` |
+| En ligne (alwaysdata) | `https://citations.alwaysdata.net/` |
+ 
+## Fonctionnalités
+ 
+- **Accueil** : citation sur image plein écran ; les citations changent toutes les 15 s, les images toutes les 10 s.
+- **Ajout de citations** ouvert à tous, même sans compte.
+- **Mur**, **pages auteurs**, **recherche en direct** (tolère accents et fautes) et **quiz** « Qui a dit ça ? ».
+- **Favoris** pour les comptes connectés.
+- **Administration** (admin) : CRUD des citations, gestion des images de fond, changement de mot de passe.
+- Inscription (comptes toujours « visiteur »), mode sombre, interface FR / EN, affichage mobile.
+| Acteur | Peut |
+| ------ | ---- |
+| Visiteur non connecté | consulter, ajouter une citation, créer un compte |
+| `visiteur` connecté | + gérer ses favoris |
+| `admin` | + modifier / supprimer les citations, gérer les images de fond |
+ 
+## Technologies et prérequis
+ 
+- HTML, CSS, JavaScript, PHP (PDO), MySQL.
+- Apache 2.4 (WAMP, XAMPP…), PHP 7.3 minimum avec `pdo_mysql`, `mbstring`, `fileinfo`, MySQL ou MariaDB + phpMyAdmin.
+- Environnement d'origine : PHP 8.5.13, MySQL 9.7.4, phpMyAdmin 5.2.3.
+## Arborescence
+ 
+```
+dictionnaire-citations/
+├── index.php, mur.php, auteurs.php, auteur.php, recherche.php, quiz.php   Pages publiques
+├── ajouter.php, inscription.php, connexion.php, deconnexion.php
+├── favoris.php, favori.php                    Favoris
+├── admin.php, admin_images.php, mot_de_passe.php, modifier.php, supprimer.php   Administration
+├── citation_aleatoire.php, theme.php, langue.php   Appels JavaScript / préférences
+├── includes/      config.php (réglages BDD) + fonctions communes — interdit au navigateur
+├── lang/          fr.php, en.php
+├── css/, js/      style.css, script.js
+├── images/fonds/  Images de fond de l'accueil
+├── outils/        Scripts en ligne de commande (mots de passe)
+└── sql/           installation.sql, migration.sql, migration_v4.sql
+```
+ 
+## Bases de données
+ 
+Deux bases, dont les noms sont écrits dans le code : **`authentification`** et **`citations`**.
+ 
+| Base | Table | Rôle |
+| ---- | ----- | ---- |
+| `authentification` | `utilisateurs` | Comptes : identifiant, mot de passe haché, rôle (`visiteur` / `admin`) |
+| `citations` | `citations` | Auteur, texte, date d'ajout |
+| `citations` | `favoris` | Lien utilisateur ↔ citation (clés étrangères vers les deux bases) |
+| `citations` | `images_fond` | Images du diaporama (fichier dans `images/fonds/`, affichée ou masquée) |
+ 
+## Installation locale (WAMP)
+ 
+1. Extraire le zip dans `C:\wamp64\www\` pour obtenir `C:\wamp64\www\dictionnaire-citations\index.php`.
+2. Dans phpMyAdmin (`http://localhost/phpmyadmin`), créer les bases `authentification` et `citations`
+   (interclassement `utf8mb4_unicode_ci`).
+3. Importer **dans cet ordre**, en sélectionnant d'abord la base puis l'onglet **Importer** :
+   1. `authentification.sql` dans `authentification` ;
+   2. `citations.sql` dans `citations`.
+4. Si besoin, adapter la connexion dans `includes/config.php` (par défaut : `localhost`, port `3306`, `root`, sans mot de passe).
+5. Ouvrir `http://localhost/dictionnaire-citations/`.
+Pour une installation vierge, importer plutôt `sql/installation.sql` sans sélectionner de base : il crée les deux bases
+(et remplace les tables existantes). Pour une mise à jour depuis la version 3, importer `sql/migration_v4.sql`.
+ 
+## Version en ligne
+ 
+- Servie à la racine du domaine, en HTTPS.
+- Mot de passe `admin` différent de la version locale (voir ci-dessous).
+- Réglages MySQL de l'hébergement : *à compléter*. Sur alwaysdata, les bases sont normalement préfixées par le nom
+  du compte, alors que le code attend `authentification` et `citations`.
+## Comptes par défaut
+ 
+| Version | Identifiant | Mot de passe | Rôle |
+| ------- | ----------- | ------------ | ---- |
+| Locale | `admin` | `admin123` | admin |
+| En ligne | `admin` | `jyxquq-8koHke-xezjag` | admin |
+| Les deux | `visiteur` | `visiteur123` | visiteur |
+ 
+## Sécurité
+ 
+Mots de passe hachés (`password_hash()`), requêtes préparées PDO, échappement des sorties, jeton CSRF sur les
+formulaires, rôles vérifiés côté serveur, dossiers `includes`, `lang`, `outils` et `sql` interdits au navigateur.
